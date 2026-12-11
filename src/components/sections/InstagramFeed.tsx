@@ -1,19 +1,22 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { instagramConfig, instagramPosts } from '@/data/instagram'
+import { instagramConfig, type InstagramLivePost } from '@/data/instagram'
 import SectionShell from '@/components/sections/SectionShell'
 
-gsap.registerPlugin(ScrollTrigger)
+interface InstagramResponse {
+  configured: boolean
+  handle: string
+  profileUrl: string
+  posts: InstagramLivePost[]
+}
 
-function InstagramIcon({ size = 18 }: { size?: number }) {
+function InstagramLineIcon() {
   return (
     <svg
-      width={size}
-      height={size}
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -29,101 +32,39 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
   )
 }
 
-function HeartIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-    </svg>
-  )
-}
-
-function CommentIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
-    </svg>
-  )
-}
-
 export default function InstagramFeed() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
+  const [feed, setFeed] = useState<InstagramResponse | null>(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const container = containerRef.current
-    const grid = gridRef.current
-    if (!container || !grid) return
-
-    const cards = grid.querySelectorAll('.instagram-card')
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 25 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.05,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      )
-    }, container)
-
-    return () => ctx.revert()
+    fetch('/api/instagram')
+      .then((res) => res.json())
+      .then((data: InstagramResponse) => {
+        setFeed(data)
+        setLoading(false)
+      })
+      .catch(() => {
+        setLoading(false)
+      })
   }, [])
 
+  const posts = feed?.posts ?? []
+  const isConfigured = Boolean(feed?.configured && posts.length > 0)
+
   return (
-    <SectionShell
-      id="instagram"
-      label="06 · Instagram"
-      bgClass="bg-charcoal"
-      minHeightClass="min-h-screen py-16 md:py-24"
-    >
-      <div
-        ref={containerRef}
-        className="w-full max-w-6xl mx-auto px-4 md:px-8 flex flex-col items-center gap-12 md:gap-16"
-      >
-        {/* Header Block */}
-        <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="flex flex-col items-start text-left">
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                letterSpacing: '0.35em',
-              }}
-              className="text-avEmerald uppercase text-[9px] md:text-[10px] mb-3"
-            >
-              SOCIAL FEED
+    <SectionShell id="instagram" label="Instagram feed">
+      <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 md:gap-8">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <span className="text-xs text-accent font-medium">
+              Live social journal
             </span>
             <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
-                lineHeight: 1.1,
-              }}
-              className="text-offwhite font-light"
+              style={{ fontFamily: 'var(--font-display)' }}
+              className="text-3xl md:text-5xl font-normal tracking-[-0.02em] text-ink text-balance"
             >
-              Moments,{' '}
-              <em style={{ fontStyle: 'italic' }} className="text-muted">
-                Shared.
-              </em>
+              Recent reels on {instagramConfig.handle}
             </h2>
           </div>
 
@@ -131,74 +72,85 @@ export default function InstagramFeed() {
             href={instagramConfig.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 text-muted hover:text-avEmerald transition-colors duration-300 group border-b border-transparent hover:border-avEmerald/30 pb-1 self-start md:self-auto"
+            className="min-h-[44px] px-4 rounded-[10px] bg-mount border border-ink/[0.08] text-xs md:text-sm font-medium text-ink inline-flex items-center gap-2 self-start sm:self-auto hover:bg-linen active:scale-[0.97] transition-[transform,background-color] duration-150"
           >
-            <InstagramIcon size={16} />
-            <span
-              style={{ fontFamily: 'var(--font-mono)' }}
-              className="text-xs md:text-sm tracking-wider"
-            >
-              {instagramConfig.handle}
-            </span>
+            <InstagramLineIcon />
+            <span>Open {instagramConfig.handle}</span>
           </a>
         </div>
 
-        {/* Post Grid: 2 cols on mobile, 3 cols on desktop */}
-        <div
-          ref={gridRef}
-          className="w-full grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 lg:gap-8"
-        >
-          {instagramPosts.map((post) => (
+        {/* Feed State */}
+        {loading ? (
+          <div className="flex gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 lg:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="w-[46vw] sm:w-[30vw] md:w-auto shrink-0 aspect-[9/16] rounded-2xl bg-linen border border-ink/[0.08]"
+              />
+            ))}
+          </div>
+        ) : isConfigured ? (
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 md:grid md:grid-cols-3 lg:grid-cols-6 md:overflow-visible">
+            {posts.slice(0, 6).map((post) => (
+              <a
+                key={post.id}
+                href={post.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="snap-start w-[52vw] sm:w-[34vw] md:w-auto shrink-0 bg-mount rounded-2xl p-1.5 border border-ink/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-ink/20 active:scale-[0.98] transition-[transform,border-color] duration-150 flex flex-col gap-1.5"
+              >
+                <div className="relative w-full aspect-[9/16] rounded-[10px] overflow-hidden bg-stage photo-outline">
+                  <Image
+                    src={post.thumbnailUrl}
+                    alt={post.caption || 'AV Films Instagram post'}
+                    fill
+                    sizes="(max-width: 768px) 52vw, 18vw"
+                    className="object-cover"
+                  />
+                  {post.videoUrl && (
+                    <video
+                      src={post.videoUrl}
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+                <p className="px-1 pb-0.5 text-xs text-graphite line-clamp-2 leading-snug">
+                  {post.caption}
+                </p>
+              </a>
+            ))}
+          </div>
+        ) : (
+          /* Honest zero-slop profile card when live IG feed env vars are not yet connected */
+          <div className="bg-mount rounded-2xl p-6 md:p-8 border border-ink/[0.08] shadow-[0_2px_12px_rgba(31,27,22,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex flex-col gap-1.5 max-w-lg">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                <InstagramLineIcon />
+                <span>{instagramConfig.displayName}</span>
+                <span className="font-mono text-muted">{instagramConfig.handle}</span>
+              </div>
+              <p className="text-sm text-graphite text-pretty">
+                {instagramConfig.bio}. Follow our Instagram profile for recent
+                vertical reels, lighting breakdowns, and behind-the-scenes clips.
+              </p>
+            </div>
+
             <a
-              key={post.id}
-              href={post.url}
+              href={instagramConfig.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="instagram-card group relative block aspect-square w-full rounded overflow-hidden border border-avEmerald/10 bg-black"
-              style={{ opacity: 0 }}
+              className="min-h-[46px] px-5 rounded-[10px] bg-ink text-mount text-xs md:text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 hover:bg-ink/90 active:scale-[0.97] transition-[transform,background-color] duration-150"
             >
-              {/* Image */}
-              <Image
-                src={post.thumbnail}
-                alt={post.alt}
-                fill
-                sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                unoptimized
-              />
-
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 z-10 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4">
-                <div className="text-avEmerald/90 scale-90 group-hover:scale-100 transition-transform duration-300">
-                  <InstagramIcon size={24} />
-                </div>
-                
-                {/* Mock Likes/Comments for depth */}
-                <div className="flex gap-4 text-offwhite text-xs font-mono">
-                  <span className="flex items-center gap-1.5">
-                    <HeartIcon size={12} />
-                    {Math.floor(post.id.charCodeAt(3) * 1.5)}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <CommentIcon size={12} />
-                    {Math.floor(post.id.charCodeAt(3) / 8)}
-                  </span>
-                </div>
-              </div>
+              <InstagramLineIcon />
+              <span>Follow {instagramConfig.handle} on Instagram</span>
             </a>
-          ))}
-        </div>
-
-        {/* CTA Button */}
-        <a
-          href={instagramConfig.profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 px-8 py-4 border border-avEmerald/30 text-avEmerald text-xs md:text-sm font-mono tracking-widest uppercase rounded-full hover:bg-avEmerald hover:text-charcoal transition-all duration-300 hover:border-avEmerald hover:-translate-y-0.5"
-        >
-          <InstagramIcon size={14} />
-          Follow on Instagram
-        </a>
+          </div>
+        )}
       </div>
     </SectionShell>
   )
