@@ -1,174 +1,185 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { useEffect, useRef } from 'react'
-import type Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useLenis } from '@/lib/lenis'
+import MaskedBackdrop from '@/components/reactbits/MaskedBackdrop'
+import Particles from '@/components/reactbits/Particles'
 
-gsap.registerPlugin(ScrollTrigger)
-
-const ParticleCanvas = dynamic(
-  () => import('@/components/three/ParticleCanvas'),
-  { ssr: false }
-)
+const NAV_LINKS = [
+  { label: 'Stills', href: '#photo-gallery' },
+  { label: 'Reels', href: '#video-gallery' },
+  { label: 'Studio', href: '#filmmakers' },
+  { label: 'Instagram', href: '#instagram' },
+] as const
 
 export default function HeroSection() {
-  const lenis = useLenis()
-  const progressRef = useRef<HTMLDivElement>(null)
-  const sectionRef = useRef<HTMLElement>(null)
-  const canvasWrapperRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!sectionRef.current || !canvasWrapperRef.current) return
-
-    const ctx = gsap.context(() => {
-      gsap.to(canvasWrapperRef.current, {
-        opacity: 0,
-        scale: 0.95,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
-
-  useEffect(() => {
-    if (!lenis) return
-
-    const onScroll = (instance: Lenis) => {
-      if (progressRef.current) {
-        progressRef.current.style.width = `${instance.progress * 100}%`
-      }
-    }
-
-    lenis.on('scroll', onScroll)
-    return () => {
-      lenis.off('scroll', onScroll)
-    }
-  }, [lenis])
-
   return (
-    <>
-      <div
-        ref={progressRef}
-        className="fixed top-0 left-0 h-[1px] bg-avGold z-50 pointer-events-none"
-        style={{ width: '0%', transition: 'none' }}
-      />
     <section
-      ref={sectionRef}
       id="hero"
-      className="relative min-h-screen w-full overflow-hidden bg-charcoal"
+      className="relative min-h-dvh w-full bg-paper overflow-hidden flex flex-col justify-between"
     >
-      <div
-        ref={canvasWrapperRef}
-        className="absolute inset-0 z-0"
-        style={{ pointerEvents: 'none' }}
-      >
-        <ParticleCanvas />
-      </div>
+      <MaskedBackdrop src="/gallery/1 (4).webp" />
+      <Particles />
 
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          zIndex: 5,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E")`,
-          opacity: 0.025,
-        }}
-      />
-
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-between px-4 py-12 md:py-16 pointer-events-none">
-        <div className="flex flex-col items-center gap-3 mt-8 md:mt-12">
-          <div className="relative w-16 h-16 md:w-20 md:h-20 mb-2">
+      {/* Quiet Top Bar */}
+      <header className="h-14 md:h-16 max-w-7xl w-full mx-auto px-4 md:px-8 flex items-center justify-between border-b border-ink/[0.08] relative z-10">
+        <a
+          href="#hero"
+          className="inline-flex items-center gap-2.5 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-lg"
+        >
+          <span className="size-7 bg-ink rounded-lg p-1 relative flex items-center justify-center shrink-0">
             <Image
               src="/images/logo.png"
-              alt="AV Films Logo"
-              fill
-              className="object-contain filter brightness-[1.05]"
+              alt="AV Films mark"
+              width={20}
+              height={20}
               priority
               unoptimized
+              className="object-contain"
             />
+          </span>
+          <span className="font-medium text-base text-ink tracking-tight">
+            AV Films
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-block w-px h-3.5 bg-ink/15"
+          />
+          <span className="hidden sm:inline text-xs text-muted">
+            Pimpri, Pune
+          </span>
+        </a>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-sm text-graphite"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="hover:text-ink transition-colors duration-150"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href="#inquiry"
+          className="min-h-[40px] px-4 rounded-lg bg-ink text-mount text-xs md:text-sm font-medium inline-flex items-center justify-center hover:bg-ink/90 active:scale-[0.97] transition-[transform,background-color] duration-150"
+        >
+          Book a shoot
+        </a>
+      </header>
+
+      {/* Main Hero Grid */}
+      <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-8 pb-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10 flex-1">
+        {/* Copy Column */}
+        <div className="lg:col-span-6 flex flex-col items-start text-left gap-5">
+          <div className="inline-flex items-center gap-2 text-xs text-graphite">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+            />
+            <span>Commercial photography &amp; film studio · Pune</span>
           </div>
+
           <h1
             style={{ fontFamily: 'var(--font-display)' }}
-            className="text-3xl md:text-5xl lg:text-6xl text-offwhite tracking-[0.25em] md:tracking-[0.35em] font-light"
+            className="text-[2.35rem] sm:text-5xl lg:text-[3.75rem] leading-[1.05] tracking-[-0.02em] font-normal text-ink text-balance"
           >
-            AV FILMS
+            Product stills and commercial films shot with real light
           </h1>
-          <div className="w-12 h-px bg-avGold opacity-40" />
-          <p
-            style={{ fontFamily: 'var(--font-sans)' }}
-            className="text-xs md:text-sm text-muted tracking-[0.3em] font-light uppercase"
-          >
-            Photography & Film
+
+          <p className="text-sm md:text-base text-graphite leading-relaxed max-w-md text-pretty">
+            From studio product campaigns to hotel walkthroughs and vertical
+            brand reels — planned, lit, and edited in Pune.
           </p>
-        </div>
 
-        {/* Orb Labels */}
-        <div className="flex-1 flex items-end justify-between w-full max-w-xs md:max-w-2xl px-6 md:px-16 pb-6 md:pb-8 pointer-events-none">
-
-          {/* Photography — under left orb */}
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-px h-6 bg-avEmerald opacity-30" />
-            <span
-              style={{ fontFamily: 'var(--font-display)' }}
-              className="text-avEmerald text-sm md:text-base italic tracking-wider"
+          <div className="flex flex-wrap items-center gap-3 pt-1 w-full sm:w-auto">
+            <a
+              href="#inquiry"
+              className="min-h-[48px] px-6 rounded-[10px] bg-ink text-mount text-sm font-medium inline-flex items-center justify-center flex-1 sm:flex-initial hover:bg-ink/90 active:scale-[0.97] transition-[transform,background-color] duration-150"
             >
-              Photography
-            </span>
-            <span
-              style={{ fontFamily: 'var(--font-mono)' }}
-              className="text-muted text-[8px] tracking-[0.25em] uppercase opacity-60"
+              Book a shoot
+            </a>
+            <a
+              href="#video-gallery"
+              className="min-h-[48px] px-5 rounded-[10px] bg-linen text-ink border border-ink/[0.08] text-sm font-medium inline-flex items-center justify-center flex-1 sm:flex-initial hover:bg-linen/80 active:scale-[0.97] transition-[transform,background-color] duration-150"
             >
-              click to enter
-            </span>
+              Watch commercial reels
+            </a>
           </div>
 
-          {/* Film & Video — under right orb */}
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-px h-6 bg-avGold opacity-30" />
-            <span
-              style={{ fontFamily: 'var(--font-display)' }}
-              className="text-avGold text-sm md:text-base italic tracking-wider"
-            >
-              Film & Video
-            </span>
-            <span
-              style={{ fontFamily: 'var(--font-mono)' }}
-              className="text-muted text-[8px] tracking-[0.25em] uppercase opacity-60"
-            >
-              click to enter
-            </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-muted font-mono tabular-nums">
+            <span>34 studio frames</span>
+            <span aria-hidden="true">·</span>
+            <span>13 commercial reels</span>
+            <span aria-hidden="true">·</span>
+            <span>Direct WhatsApp booking</span>
           </div>
-
         </div>
 
-        <div className="flex flex-col items-center gap-2 mb-4">
-          <span
-            style={{ fontFamily: 'var(--font-mono)' }}
-            className="text-[9px] text-muted tracking-[0.3em] uppercase"
-          >
-            Scroll
-          </span>
-          <div className="w-px h-8 bg-muted opacity-40 scroll-hint-line" />
+        {/* Archival Contact Sheet Trio */}
+        <div className="lg:col-span-6 w-full">
+          <div className="grid grid-cols-12 gap-2.5 md:gap-3 items-end">
+            {/* Portrait Contact Print */}
+            <a
+              href="#photo-gallery"
+              className="col-span-5 bg-mount rounded-2xl p-1.5 border border-ink/[0.08] shadow-[0_4px_16px_rgba(31,27,22,0.05)] block group active:scale-[0.98] transition-transform duration-150"
+            >
+              <div className="aspect-[3/4] rounded-[10px] overflow-hidden relative photo-outline bg-linen">
+                <Image
+                  src="/gallery/1 (13).webp"
+                  alt="AV Films portrait product photography frame"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 40vw, 22vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex items-center justify-between px-1 pt-1.5 text-[11px] text-muted font-mono tabular-nums">
+                <span>Frame 13</span>
+                <span>Portrait</span>
+              </div>
+            </a>
+
+            {/* Landscape Stacked Prints */}
+            <div className="col-span-7 bg-mount rounded-2xl p-1.5 border border-ink/[0.08] shadow-[0_8px_24px_rgba(31,27,22,0.07)]">
+              <div className="aspect-[16/10] rounded-[10px] overflow-hidden relative photo-outline bg-linen">
+                <Image
+                  src="/gallery/1 (4).webp"
+                  alt="AV Films ceramic studio lighting frame"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 55vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex items-center justify-between px-1 py-1 text-[11px] text-muted font-mono tabular-nums">
+                <span>Frame 04</span>
+                <span>Studio light</span>
+              </div>
+
+              <div className="aspect-[16/10] rounded-[10px] overflow-hidden relative photo-outline bg-linen mt-0.5">
+                <Image
+                  src="/gallery/1 (22).webp"
+                  alt="AV Films studio object photography showcase"
+                  fill
+                  sizes="(max-width: 1024px) 55vw, 30vw"
+                  className="object-cover"
+                />
+                <a
+                  href="#photo-gallery"
+                  className="absolute bottom-2 right-2 min-h-[32px] px-2.5 rounded-md bg-ink/85 text-mount text-[11px] font-mono tabular-nums inline-flex items-center hover:bg-ink active:scale-[0.97] transition-[transform,background-color] duration-150"
+                >
+                  View all 34 frames →
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <span
-        style={{ fontFamily: 'var(--font-mono)' }}
-        className="absolute top-6 left-4 md:left-8 z-20 text-[8px] text-muted tracking-[0.3em] uppercase opacity-50"
-      >
-        Pimpri · Pune
-      </span>
-
     </section>
-    </>
   )
 }
