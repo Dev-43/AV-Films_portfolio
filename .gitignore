@@ -133,3 +133,8 @@ public/images/*.dmg
 *.exe
 *.msi
 *.dmg
+
+# Keep env template and ignore local audit artifacts / recordings
+!.env.example
+Screen Recording*.mp4
+mobile_first_audit_and_redesign_plan.md

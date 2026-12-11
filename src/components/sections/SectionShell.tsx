@@ -18,6 +18,7 @@ export default function SectionShell({
   return (
     <section
       id={id}
+      aria-label={label}
       className={`w-full max-w-full min-w-0 overflow-x-hidden flex flex-col items-center justify-center px-4 md:px-6 lg:px-8 ${minHeightClass} ${bgClass}`}
     >
       {children}
