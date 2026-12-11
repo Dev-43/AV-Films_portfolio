@@ -1,7 +1,8 @@
 {
   "video-1": {
-    "title": "Hotel Tour",
-    "description": "Luxury hotel and resort interior showcase by AV Films.",
-    "url": "https://drive.google.com/file/d/1FDxLkPQQYTe39ZOxs0CRSlIQz5hvfJVc/view?usp=sharing"
+    "title": "Hospitality & Interior Film",
+    "description": "Widescreen hospitality and architectural interior showcase by AV Films.",
+    "url": "https://drive.google.com/file/d/1FDxLkPQQYTe39ZOxs0CRSlIQz5hvfJVc/view?usp=sharing",
+    "aspect": "16:9"
   }
 }

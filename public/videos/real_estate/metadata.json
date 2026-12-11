@@ -1,7 +1,14 @@
 {
-  "video-1": {
-    "title": "Real Estate Tour",
-    "description": "Architectural walkthrough and home tour film by AV Films.",
-    "url": "https://drive.google.com/file/d/1pjAivtPyOWLcQDQb2sfICR0ss9jv3e_S/view?usp=sharing"
+  "s-square": {
+    "title": "S Square Architectural Walkthrough",
+    "description": "Property walkthrough and interior lighting coverage.",
+    "url": "https://drive.google.com/file/d/1pjAivtPyOWLcQDQb2sfICR0ss9jv3e_S/view?usp=sharing",
+    "aspect": "9:16"
+  },
+  "baner-flat": {
+    "title": "Baner Residence Tour",
+    "description": "Residential interior tour filmed in Baner, Pune.",
+    "url": "https://drive.google.com/file/d/1liVfOHJmdiX4WU6dbBSHc4GP4fA6MYs7/view?usp=sharing",
+    "aspect": "9:16"
   }
 }

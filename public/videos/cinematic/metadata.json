@@ -1,7 +1,20 @@
 {
   "video-1": {
-    "title": "Cinematic Film",
-    "description": "Premium cinematic storytelling by AV Films.",
-    "url": "https://drive.google.com/file/d/12YD-HqotPmT_Eb4EtbuYobfrsivPVxJt/view?usp=sharing"
+    "title": "Cinematic Story Reel",
+    "description": "Cinematic storytelling and atmospheric framing by AV Films.",
+    "url": "https://drive.google.com/file/d/12YD-HqotPmT_Eb4EtbuYobfrsivPVxJt/view?usp=sharing",
+    "aspect": "9:16"
+  },
+  "gudipadwa-reel": {
+    "title": "Gudi Padwa Festive Film",
+    "description": "Cultural celebration coverage captured in Pune.",
+    "url": "https://drive.google.com/file/d/1YMsf1qfiisGeTtUGawwaxlWSySli37rK/view?usp=sharing",
+    "aspect": "9:16"
+  },
+  "maharana-pratap-reel": {
+    "title": "Maharana Pratap Tribute Reel",
+    "description": "Dramatic visual tribute and dynamic editorial pacing.",
+    "url": "https://drive.google.com/file/d/1iJjzHYNF2YX3au9rjqxD2YV04owVQNZg/view?usp=sharing",
+    "aspect": "9:16"
   }
 }

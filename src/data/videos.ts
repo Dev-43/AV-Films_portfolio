@@ -1,4 +1,12 @@
-export type VideoSourceType = 'local' | 'youtube' | 'vimeo' | 'drive' | 'direct'
+export type VideoSourceType =
+  | 'local'
+  | 'cloudinary'
+  | 'youtube'
+  | 'vimeo'
+  | 'drive'
+  | 'direct'
+
+export type VideoAspect = '9:16' | '16:9'
 
 export interface VideoItem {
   id: string
@@ -8,7 +16,9 @@ export interface VideoItem {
   description: string
   thumbnail: string
   sourceType: VideoSourceType
+  aspect: VideoAspect
   embedUrl?: string // set for 'youtube' | 'vimeo' | 'drive'
+  previewUrl?: string // short muted MP4 loop for 'cloudinary' | 'local' | 'direct'
 }
 
 export interface VideoCategory {
@@ -38,13 +48,13 @@ export const categoryDefinitions: CategoryDefinition[] = [
   },
   {
     id: 'v02',
-    title: 'Clipbased',
+    title: 'Clip-Based',
     folderName: 'clipbased',
     description: 'Fast-paced, dynamic, and engaging clip reels.',
   },
   {
     id: 'v03',
-    title: 'DelivaryShots',
+    title: 'Delivery Shots',
     folderName: 'delivary_shots',
     description: 'Cinematic restaurant and delivery service coverage.',
   },
@@ -62,13 +72,13 @@ export const categoryDefinitions: CategoryDefinition[] = [
   },
   {
     id: 'v06',
-    title: 'Locational video',
+    title: 'Locational Video',
     folderName: 'locational_video',
     description: 'Destination showcases and local atmosphere captures.',
   },
   {
     id: 'v07',
-    title: 'Machinary',
+    title: 'Machinery',
     folderName: 'machinary',
     description: 'Industrial documentation and machinery in motion.',
   },
@@ -86,13 +96,13 @@ export const categoryDefinitions: CategoryDefinition[] = [
   },
   {
     id: 'v10',
-    title: 'Real estate',
+    title: 'Real Estate',
     folderName: 'real_estate',
     description: 'Architectural walkthroughs and home tour films.',
   },
   {
     id: 'v11',
-    title: 'Voice over',
+    title: 'Voice Over',
     folderName: 'voice_over',
     description: 'Narrated commercial spots and voice-driven content.',
   },

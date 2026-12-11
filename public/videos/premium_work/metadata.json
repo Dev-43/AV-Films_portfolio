@@ -1,12 +1,14 @@
 {
   "video-1": {
-    "title": "Premium Work Vol. 1",
-    "description": "The pinnacle of our production quality by AV Films.",
-    "url": "https://drive.google.com/file/d/1rtf0KbZZz4WSAEvabY9M8Y99HVExN21Y/view?usp=sharing"
+    "title": "Celebration Highlight Film",
+    "description": "Flagship event storytelling and candid lighting by AV Films.",
+    "url": "https://drive.google.com/file/d/1rtf0KbZZz4WSAEvabY9M8Y99HVExN21Y/view?usp=sharing",
+    "aspect": "9:16"
   },
   "video-2": {
-    "title": "Premium Work Vol. 2",
-    "description": "The absolute best of our creative portfolio by AV Films.",
-    "url": "https://drive.google.com/file/d/1yhZJ6I8OC8i6ET6DQMLE2LeD-GLicf1k/view?usp=sharing"
+    "title": "Commercial Production Showcase",
+    "description": "Creative commercial reel produced by AV Films.",
+    "url": "https://drive.google.com/file/d/1yhZJ6I8OC8i6ET6DQMLE2LeD-GLicf1k/view?usp=sharing",
+    "aspect": "9:16"
   }
 }
