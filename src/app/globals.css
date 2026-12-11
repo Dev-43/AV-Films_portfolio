@@ -56,12 +56,40 @@ body {
   animation: studioDriftReverse 22s ease-in-out infinite alternate;
 }
 
+@keyframes mosaicSlideLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes mosaicSlideRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mosaic-row-left {
+  animation: mosaicSlideLeft 58s linear infinite;
+}
+
+.mosaic-row-right {
+  animation: mosaicSlideRight 66s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .studio-drift,
-  .studio-drift-reverse {
+  .studio-drift-reverse,
+  .mosaic-row-left,
+  .mosaic-row-right {
     animation: none;
   }
 }

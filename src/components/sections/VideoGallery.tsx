@@ -173,7 +173,11 @@ export default function VideoGallery() {
   }, [allVideos, activeCategoryId])
 
   return (
-    <SectionShell id="video-gallery" label="Commercial reels">
+    <SectionShell
+      id="video-gallery"
+      label="Commercial reels"
+      watermark="02 · Motion"
+    >
       <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 md:gap-8">
         <div className="flex flex-col gap-2">
           <span className="text-xs text-accent font-medium">

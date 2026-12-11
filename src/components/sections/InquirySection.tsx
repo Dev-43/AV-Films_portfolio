@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import SectionShell from '@/components/sections/SectionShell'
-import MaskedBackdrop from '@/components/reactbits/MaskedBackdrop'
 
 type ServiceType = 'photography' | 'videography' | 'both'
 
@@ -115,14 +114,12 @@ export default function InquirySection() {
   }
 
   return (
-    <SectionShell id="inquiry" label="Book a shoot">
+    <SectionShell
+      id="inquiry"
+      label="Book a shoot"
+      watermark="05 · Booking"
+    >
       <div className="relative w-full max-w-3xl mx-auto">
-        <MaskedBackdrop
-          src="/gallery/1 (22).webp"
-          opacityClass="opacity-[0.08]"
-          position="center"
-        />
-
         <div className="relative z-10 flex flex-col gap-6 md:gap-8">
           <div className="flex flex-col gap-2">
             <span className="text-xs text-accent font-medium">
@@ -140,7 +137,7 @@ export default function InquirySection() {
             </p>
           </div>
 
-          <div className="bg-mount rounded-2xl p-5 md:p-8 border border-ink/[0.08] shadow-[0_4px_20px_rgba(31,27,22,0.04)]">
+          <div className="bg-mount/90 backdrop-blur-md rounded-2xl p-5 md:p-8 border border-ink/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_28px_rgba(31,27,22,0.06)]">
             {submitted ? (
               <div className="py-6 flex flex-col items-start gap-4">
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-accent">

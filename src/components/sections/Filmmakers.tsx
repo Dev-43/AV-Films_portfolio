@@ -3,18 +3,15 @@
 import Image from 'next/image'
 import { filmmakers } from '@/data/filmmakers'
 import SectionShell from '@/components/sections/SectionShell'
-import MaskedBackdrop from '@/components/reactbits/MaskedBackdrop'
 
 export default function Filmmakers() {
   return (
-    <SectionShell id="filmmakers" label="The studio">
+    <SectionShell
+      id="filmmakers"
+      label="The studio"
+      watermark="03 · Studio"
+    >
       <div className="relative w-full max-w-6xl mx-auto">
-        <MaskedBackdrop
-          src="/gallery/1 (28).webp"
-          opacityClass="opacity-[0.10]"
-          position="center"
-        />
-
         <div className="relative z-10 flex flex-col gap-8 md:gap-10">
           {/* Header */}
           <div className="flex flex-col gap-2 max-w-xl">
@@ -45,7 +42,7 @@ export default function Filmmakers() {
               return (
                 <article
                   key={filmmaker.id}
-                  className="bg-mount rounded-2xl p-4 md:p-6 border border-ink/[0.08] shadow-[0_2px_12px_rgba(31,27,22,0.04)] flex flex-col gap-5"
+                  className="bg-mount/88 backdrop-blur-md rounded-2xl p-4 md:p-6 border border-ink/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_6px_24px_rgba(31,27,22,0.06)] flex flex-col gap-5"
                 >
                   <div className="relative w-full aspect-[4/5] rounded-[10px] overflow-hidden bg-linen photo-outline">
                     <Image

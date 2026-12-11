@@ -253,11 +253,17 @@ export default function InfiniteMasonryGallery({
       onTouchEnd={() => {
         pointerPausedRef.current = false
       }}
-      className="relative w-full overflow-hidden h-[74dvh] min-h-[500px] max-h-[820px] rounded-2xl bg-linen/45 border border-ink/[0.08] p-2.5 md:p-4"
+      className="relative w-full overflow-hidden h-[74dvh] min-h-[500px] max-h-[820px] rounded-2xl bg-mount/55 backdrop-blur-sm border border-ink/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] p-2.5 md:p-4"
     >
       <div
         className="grid gap-2.5 md:gap-3.5 items-start h-full"
-        style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
+        style={{
+          gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%)',
+        }}
       >
         {columns.map((col, colIdx) => (
           <div key={colIdx} className="relative h-full overflow-hidden">
@@ -285,18 +291,6 @@ export default function InfiniteMasonryGallery({
           </div>
         ))}
       </div>
-
-      {/* Soft top and bottom paper fades */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-10"
-        style={{ background: 'linear-gradient(to bottom, #F7F4EE, transparent)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
-        style={{ background: 'linear-gradient(to top, #F7F4EE, transparent)' }}
-      />
     </div>
   )
 }

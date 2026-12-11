@@ -52,7 +52,11 @@ export default function InstagramFeed() {
   const isConfigured = Boolean(feed?.configured && posts.length > 0)
 
   return (
-    <SectionShell id="instagram" label="Instagram feed">
+    <SectionShell
+      id="instagram"
+      label="Instagram feed"
+      watermark="04 · Journal"
+    >
       <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 md:gap-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

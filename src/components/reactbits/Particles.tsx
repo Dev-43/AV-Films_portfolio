@@ -26,18 +26,18 @@ interface ParticlesProps {
 }
 
 const MOTE_COLORS = [
-  'rgba(184, 112, 48, 0.26)',
-  'rgba(123, 114, 102, 0.22)',
-  'rgba(184, 74, 39, 0.20)',
+  'rgba(184, 112, 48, 0.30)',
+  'rgba(123, 114, 102, 0.25)',
+  'rgba(184, 74, 39, 0.24)',
 ]
 
 const BOKEH_PALETTES = [
   {
-    inner: 'rgba(228, 158, 72, 0.20)',
-    outer: 'rgba(228, 158, 72, 0)',
+    inner: 'rgba(232, 156, 66, 0.24)',
+    outer: 'rgba(232, 156, 66, 0)',
   },
   {
-    inner: 'rgba(184, 74, 39, 0.14)',
+    inner: 'rgba(184, 74, 39, 0.17)',
     outer: 'rgba(184, 74, 39, 0)',
   },
 ]

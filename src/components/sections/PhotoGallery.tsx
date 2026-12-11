@@ -123,7 +123,11 @@ export default function PhotoGallery() {
     : 'https://wa.me/917517218149'
 
   return (
-    <SectionShell id="photo-gallery" label="Selected photography">
+    <SectionShell
+      id="photo-gallery"
+      label="Selected photography"
+      watermark="01 · Stills"
+    >
       <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 md:gap-8">
         {/* Header & Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
