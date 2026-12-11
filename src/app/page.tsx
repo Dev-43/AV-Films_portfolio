@@ -1,25 +1,25 @@
-'use client'
-
 import HeroSection from '@/components/sections/HeroSection'
-import PhotoWorldIntro from '@/components/sections/PhotoWorldIntro'
+import ScrollVelocity from '@/components/reactbits/ScrollVelocity'
 import PhotoGallery from '@/components/sections/PhotoGallery'
-import Filmmakers from '@/components/sections/Filmmakers'
 import VideoGallery from '@/components/sections/VideoGallery'
+import Filmmakers from '@/components/sections/Filmmakers'
 import InstagramFeed from '@/components/sections/InstagramFeed'
 import InquirySection from '@/components/sections/InquirySection'
 import Footer from '@/components/sections/Footer'
+import MobileDock from '@/components/reactbits/MobileDock'
 
 export default function Home() {
   return (
-    <main className="w-full max-w-full overflow-x-hidden">
+    <main className="w-full max-w-full overflow-x-clip bg-paper text-ink">
       <HeroSection />
-      <PhotoWorldIntro />
+      <ScrollVelocity />
       <PhotoGallery />
-      <Filmmakers />
       <VideoGallery />
+      <Filmmakers />
       <InstagramFeed />
       <InquirySection />
       <Footer />
+      <MobileDock />
     </main>
   )
 }
