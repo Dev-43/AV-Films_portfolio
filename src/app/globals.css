@@ -18,7 +18,7 @@ body {
   background: #F7F4EE;
   color: #1F1B16;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .hairline-border {

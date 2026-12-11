@@ -4,76 +4,17 @@ import Image from 'next/image'
 import MaskedBackdrop from '@/components/reactbits/MaskedBackdrop'
 import Particles from '@/components/reactbits/Particles'
 
-const NAV_LINKS = [
-  { label: 'Stills', href: '#photo-gallery' },
-  { label: 'Reels', href: '#video-gallery' },
-  { label: 'Studio', href: '#filmmakers' },
-  { label: 'Instagram', href: '#instagram' },
-] as const
-
 export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-dvh w-full bg-paper overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[calc(100dvh-6rem)] md:min-h-[calc(100dvh-4rem)] w-full bg-paper overflow-hidden flex flex-col justify-center"
     >
       <MaskedBackdrop src="/gallery/1 (4).webp" />
       <Particles />
 
-      {/* Quiet Top Bar */}
-      <header className="h-14 md:h-16 max-w-7xl w-full mx-auto px-4 md:px-8 flex items-center justify-between border-b border-ink/[0.08] relative z-10">
-        <a
-          href="#hero"
-          className="inline-flex items-center gap-2.5 min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-lg"
-        >
-          <span className="size-7 bg-ink rounded-lg p-1 relative flex items-center justify-center shrink-0">
-            <Image
-              src="/images/logo.png"
-              alt="AV Films mark"
-              width={20}
-              height={20}
-              priority
-              unoptimized
-              className="object-contain"
-            />
-          </span>
-          <span className="font-medium text-base text-ink tracking-tight">
-            AV Films
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden sm:inline-block w-px h-3.5 bg-ink/15"
-          />
-          <span className="hidden sm:inline text-xs text-muted">
-            Pimpri, Pune
-          </span>
-        </a>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm text-graphite"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-ink transition-colors duration-150"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#inquiry"
-          className="min-h-[40px] px-4 rounded-lg bg-ink text-mount text-xs md:text-sm font-medium inline-flex items-center justify-center hover:bg-ink/90 active:scale-[0.97] transition-[transform,background-color] duration-150"
-        >
-          Book a shoot
-        </a>
-      </header>
-
       {/* Main Hero Grid */}
-      <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 pb-20 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10 flex-1">
+      <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 pb-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
         {/* Copy Column */}
         <div className="lg:col-span-6 flex flex-col items-start text-left gap-5">
           <div className="inline-flex items-center gap-2 text-xs text-graphite">
