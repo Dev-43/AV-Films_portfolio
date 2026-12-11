@@ -88,17 +88,21 @@ export async function GET() {
   const videosBaseDir = path.join(publicDir, 'videos')
 
   try {
-    if (!fs.existsSync(videosBaseDir)) {
-      fs.mkdirSync(videosBaseDir, { recursive: true })
-    }
-
     const resolvedCategories: VideoCategory[] = categoryDefinitions.map((cat) => {
       const catDirName = cat.folderName
       const catDir = path.join(videosBaseDir, catDirName)
 
       if (!fs.existsSync(catDir)) {
-        fs.mkdirSync(catDir, { recursive: true })
-        fs.writeFileSync(path.join(catDir, '.gitkeep'), '', 'utf-8')
+        return {
+          id: cat.id,
+          title: cat.title,
+          folderName: cat.folderName,
+          description: cat.description,
+          count: 0,
+          videos: [],
+          thumbnail: '/images/placeholder.svg',
+          previewUrl: '',
+        }
       }
 
       const files = fs.readdirSync(catDir)

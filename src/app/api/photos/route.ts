@@ -63,11 +63,6 @@ export async function GET() {
   const galleryDir = path.join(process.cwd(), 'public', 'gallery')
 
   if (!fs.existsSync(galleryDir)) {
-    try {
-      fs.mkdirSync(galleryDir, { recursive: true })
-    } catch (err) {
-      console.error('Failed to create gallery dir:', err)
-    }
     return NextResponse.json(defaultPhotos)
   }
 
