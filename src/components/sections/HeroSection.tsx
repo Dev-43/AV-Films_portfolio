@@ -2,16 +2,14 @@
 
 import Image from 'next/image'
 import MaskedBackdrop from '@/components/reactbits/MaskedBackdrop'
-import Particles from '@/components/reactbits/Particles'
 
 export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100dvh-6rem)] md:min-h-[calc(100dvh-4rem)] w-full bg-paper overflow-hidden flex flex-col justify-center"
+      className="relative min-h-[calc(100dvh-6rem)] md:min-h-[calc(100dvh-4rem)] w-full bg-transparent overflow-hidden flex flex-col justify-center"
     >
       <MaskedBackdrop src="/gallery/1 (4).webp" />
-      <Particles />
 
       {/* Main Hero Grid */}
       <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 pb-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">

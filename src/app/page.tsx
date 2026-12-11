@@ -1,3 +1,4 @@
+import StudioAtmosphere from '@/components/reactbits/StudioAtmosphere'
 import Navbar from '@/components/ui/Navbar'
 import HeroSection from '@/components/sections/HeroSection'
 import ScrollVelocity from '@/components/reactbits/ScrollVelocity'
@@ -10,16 +11,19 @@ import Footer from '@/components/sections/Footer'
 
 export default function Home() {
   return (
-    <main className="w-full max-w-full overflow-x-clip bg-paper text-ink">
+    <main className="relative w-full max-w-full overflow-x-clip bg-paper text-ink">
+      <StudioAtmosphere />
       <Navbar />
-      <HeroSection />
-      <ScrollVelocity />
-      <PhotoGallery />
-      <VideoGallery />
-      <Filmmakers />
-      <InstagramFeed />
-      <InquirySection />
-      <Footer />
+      <div className="relative z-10">
+        <HeroSection />
+        <ScrollVelocity />
+        <PhotoGallery />
+        <VideoGallery />
+        <Filmmakers />
+        <InstagramFeed />
+        <InquirySection />
+        <Footer />
+      </div>
     </main>
   )
 }

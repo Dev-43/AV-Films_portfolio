@@ -15,7 +15,7 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="w-full bg-paper border-t border-ink/[0.08] pt-12 pb-12 px-4 md:px-8"
+      className="w-full bg-mount/60 backdrop-blur-xs border-t border-ink/[0.08] pt-12 pb-12 px-4 md:px-8"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">

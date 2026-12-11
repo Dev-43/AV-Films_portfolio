@@ -10,11 +10,11 @@ interface MaskedBackdropProps {
 
 export default function MaskedBackdrop({
   src,
-  opacityClass = 'opacity-[0.14] md:opacity-[0.18]',
+  opacityClass = 'opacity-[0.16] md:opacity-[0.22]',
   position = 'right',
 }: MaskedBackdropProps) {
   const radialOrigin = position === 'right' ? '70% 38%' : '50% 42%'
-  const maskValue = `radial-gradient(ellipse 85% 75% at ${radialOrigin}, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 58%, transparent 92%)`
+  const maskValue = `radial-gradient(ellipse 85% 75% at ${radialOrigin}, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.45) 58%, transparent 92%), linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, transparent 100%)`
 
   return (
     <div
@@ -26,6 +26,8 @@ export default function MaskedBackdrop({
         style={{
           maskImage: maskValue,
           WebkitMaskImage: maskValue,
+          maskComposite: 'intersect',
+          WebkitMaskComposite: 'source-in',
         }}
       >
         <Image
@@ -34,16 +36,9 @@ export default function MaskedBackdrop({
           fill
           sizes="100vw"
           unoptimized
-          className="object-cover saturate-[0.85] contrast-[0.95]"
+          className="object-cover saturate-[0.9] contrast-[0.96]"
         />
       </div>
-      {/* Soft paper fade at bottom edge so section seams blend cleanly */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-28"
-        style={{
-          background: 'linear-gradient(to bottom, transparent, #F7F4EE)',
-        }}
-      />
     </div>
   )
 }

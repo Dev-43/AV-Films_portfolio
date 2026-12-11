@@ -11,7 +11,7 @@ type SectionShellProps = {
 export default function SectionShell({
   id,
   label,
-  bgClass = 'bg-paper',
+  bgClass = 'bg-transparent',
   minHeightClass = 'py-16 md:py-24',
   children,
 }: SectionShellProps) {
