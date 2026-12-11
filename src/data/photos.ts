@@ -6,6 +6,8 @@ export interface Photo {
   alt: string
   year: string
   aspect: AspectRatio
+  width?: number
+  height?: number
 }
 
 export const photos: Photo[] = [

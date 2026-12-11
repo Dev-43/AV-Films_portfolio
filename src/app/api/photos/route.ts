@@ -73,10 +73,12 @@ export async function GET() {
 
   try {
     const files = fs.readdirSync(galleryDir)
-    const photoFiles = files.filter(file => {
-      const ext = path.extname(file).toLowerCase()
-      return ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.webp'
-    })
+    const photoFiles = files
+      .filter((file) => {
+        const ext = path.extname(file).toLowerCase()
+        return ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.webp'
+      })
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
 
     // If there are no images in the folder, return the defaultPhotos from src/data/photos.ts
     if (photoFiles.length === 0) {
@@ -111,6 +113,8 @@ export async function GET() {
         alt: `AV Films product photography - ${cleanName}`,
         year,
         aspect,
+        width: dims?.width ?? (aspect === 'portrait' ? 900 : 1200),
+        height: dims?.height ?? (aspect === 'portrait' ? 1200 : 800),
       }
     })
 
