@@ -145,6 +145,7 @@ export default function VideoModal({
                   src={activeVideo.thumbnail}
                   alt=""
                   fill
+                  referrerPolicy="no-referrer"
                   unoptimized
                   className="object-cover opacity-35 blur-sm scale-105 pointer-events-none"
                 />
@@ -248,6 +249,7 @@ export default function VideoModal({
                               src={video.thumbnail}
                               alt={video.title}
                               fill
+                              referrerPolicy="no-referrer"
                               unoptimized
                               className="object-cover"
                             />

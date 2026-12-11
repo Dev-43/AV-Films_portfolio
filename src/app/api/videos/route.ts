@@ -67,7 +67,7 @@ function resolveLinkVideo(url: string): LinkResolution {
       sourceType: 'drive',
       src: url,
       embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
-      autoThumbnail: `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`,
+      autoThumbnail: `https://lh3.googleusercontent.com/d/${fileId}=w800`,
     }
   }
 

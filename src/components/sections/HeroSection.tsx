@@ -73,7 +73,7 @@ export default function HeroSection() {
       </header>
 
       {/* Main Hero Grid */}
-      <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-8 pb-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10 flex-1">
+      <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-6 pb-20 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10 flex-1">
         {/* Copy Column */}
         <div className="lg:col-span-6 flex flex-col items-start text-left gap-5">
           <div className="inline-flex items-center gap-2 text-xs text-graphite">

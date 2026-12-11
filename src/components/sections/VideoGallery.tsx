@@ -72,6 +72,7 @@ function ReelCard({
                 ? '(max-width: 768px) 94vw, 48vw'
                 : '(max-width: 768px) 46vw, 24vw'
             }
+            referrerPolicy="no-referrer"
             unoptimized
             loading="lazy"
             className="object-cover"
