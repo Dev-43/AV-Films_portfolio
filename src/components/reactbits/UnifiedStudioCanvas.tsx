@@ -3,7 +3,75 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
-export default function ThreeOpticalBackdrop() {
+const VERTEX_SHADER = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`
+
+// Vanta-inspired warm silk/topographic wave shader tuned to Warm Archival Daylight
+const FRAGMENT_SHADER = `
+  precision mediump float;
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform float uScroll;
+  uniform vec2 uResolution;
+
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+      mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+      u.y
+    );
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p *= 2.02;
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    vec2 aspect = vec2(uResolution.x / max(1.0, uResolution.y), 1.0);
+    vec2 uv = (vUv - 0.5) * aspect + 0.5;
+
+    float t = uTime * 0.14;
+    vec2 q = vec2(
+      fbm(uv * 2.2 + vec2(t, uScroll * 0.55)),
+      fbm(uv * 2.2 + vec2(5.2 - t * 0.65, 1.3 + uScroll * 0.35))
+    );
+    float f = fbm(uv * 2.6 + q * 1.7 + vec2(0.0, t * 0.35));
+    float ribbon = sin((uv.x * 4.2 + uv.y * 2.8 + f * 3.8 - t) * 3.14159);
+    float ridge = smoothstep(0.38, 0.95, abs(ribbon));
+
+    vec3 paper = vec3(0.969, 0.957, 0.933);      // #F7F4EE
+    vec3 sand = vec3(0.922, 0.855, 0.757);       // Warm archival sand
+    vec3 amber = vec3(0.898, 0.557, 0.235);      // Golden-hour amber
+    vec3 terracotta = vec3(0.722, 0.290, 0.153); // #B84A27
+
+    vec3 col = mix(paper, sand, smoothstep(0.24, 0.78, f));
+    col = mix(col, amber, smoothstep(0.42, 0.88, q.x) * 0.44);
+    col = mix(col, terracotta, (1.0 - ridge) * 0.20);
+
+    gl_FragColor = vec4(col, 0.92);
+  }
+`
+
+export default function UnifiedStudioCanvas() {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -28,27 +96,46 @@ export default function ThreeOpticalBackdrop() {
       return
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5))
+    renderer.autoClear = false
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.35))
     renderer.setSize(width, height)
     renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
 
-    const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0xf7f4ee, 0.045)
+    // Pass 1: Vanta-style silk-wave shader quad
+    const bgScene = new THREE.Scene()
+    const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+    const uniforms = {
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uResolution: { value: new THREE.Vector2(width, height) },
+    }
+    const quadGeo = new THREE.PlaneGeometry(2, 2)
+    const quadMat = new THREE.ShaderMaterial({
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      uniforms,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    })
+    bgScene.add(new THREE.Mesh(quadGeo, quadMat))
 
-    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 60)
-    camera.position.set(0, 0, 12)
+    // Pass 2: 3D Optical camera lens rings & aperture discs
+    const fgScene = new THREE.Scene()
+    fgScene.fog = new THREE.FogExp2(0xf7f4ee, 0.03)
+    const fgCamera = new THREE.PerspectiveCamera(48, width / height, 0.1, 60)
+    fgCamera.position.set(0, 0, 12)
 
     const palette = [0xb84a27, 0xd97706, 0x92400e, 0xe68e36]
     const ringCount = isMobile ? 12 : 20
     const group = new THREE.Group()
-    scene.add(group)
+    fgScene.add(group)
 
     interface OpticalNode {
       mesh: THREE.Mesh
       baseX: number
       baseY: number
-      baseZ: number
       speed: number
       phase: number
       rotSpeed: number
@@ -66,7 +153,7 @@ export default function ThreeOpticalBackdrop() {
       const mat = new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: kind === 0 ? 0.16 : kind === 1 ? 0.34 : 0.26,
+        opacity: kind === 0 ? 0.13 : kind === 1 ? 0.30 : 0.22,
         side: THREE.DoubleSide,
         depthWrite: false,
       })
@@ -79,7 +166,7 @@ export default function ThreeOpticalBackdrop() {
       const baseX = (((i * 0.618) % 1) - 0.5) * spreadX * 2
       const baseY = (((i * 0.382) % 1) - 0.5) * spreadY * 2
       const baseZ = -1.5 - (i % 4) * 1.4
-      const scale = (kind === 0 ? 1.5 : 1.05) + (i % 4) * 0.5
+      const scale = (kind === 0 ? 1.45 : 1.0) + (i % 4) * 0.45
 
       mesh.position.set(baseX, baseY, baseZ)
       mesh.scale.setScalar(scale)
@@ -90,10 +177,9 @@ export default function ThreeOpticalBackdrop() {
         mesh,
         baseX,
         baseY,
-        baseZ,
-        speed: 0.25 + (i % 5) * 0.08,
+        speed: 0.24 + (i % 5) * 0.08,
         phase: i * 0.9,
-        rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.1 + (i % 3) * 0.05),
+        rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.09 + (i % 3) * 0.04),
       })
     }
 
@@ -101,27 +187,30 @@ export default function ThreeOpticalBackdrop() {
     const onScroll = () => {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       scrollRatio = window.scrollY / maxScroll
+      uniforms.uScroll.value = scrollRatio
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-
-    const timer = new THREE.Timer()
-    timer.connect(document)
 
     const onResize = () => {
       const w = container.clientWidth || window.innerWidth
       const h = container.clientHeight || window.innerHeight
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
+      uniforms.uResolution.value.set(w, h)
+      fgCamera.aspect = w / h
+      fgCamera.updateProjectionMatrix()
       renderer.setSize(w, h)
     }
     window.addEventListener('resize', onResize)
 
+    const timer = new THREE.Timer()
+    timer.connect(document)
+
     renderer.setAnimationLoop(() => {
       timer.update()
       const elapsed = timer.getElapsed()
+      uniforms.uTime.value = elapsed
 
-      group.position.y = THREE.MathUtils.lerp(group.position.y, scrollRatio * 2.4 - 1.0, 0.05)
-      group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, scrollRatio * 0.14 - 0.07, 0.05)
+      group.position.y = THREE.MathUtils.lerp(group.position.y, scrollRatio * 2.6 - 1.1, 0.05)
+      group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, scrollRatio * 0.16 - 0.08, 0.05)
 
       for (const n of nodes) {
         n.mesh.position.x = n.baseX + Math.sin(elapsed * n.speed + n.phase) * 0.45
@@ -129,7 +218,10 @@ export default function ThreeOpticalBackdrop() {
         n.mesh.rotation.z += n.rotSpeed * 0.008
       }
 
-      renderer.render(scene, camera)
+      renderer.clear()
+      renderer.render(bgScene, bgCamera)
+      renderer.clearDepth()
+      renderer.render(fgScene, fgCamera)
     })
 
     return () => {
@@ -137,6 +229,8 @@ export default function ThreeOpticalBackdrop() {
       timer.disconnect()
       window.removeEventListener('resize', onResize)
       window.removeEventListener('scroll', onScroll)
+      quadGeo.dispose()
+      quadMat.dispose()
       sharedRingGeo.dispose()
       sharedInnerRingGeo.dispose()
       sharedDiscGeo.dispose()
