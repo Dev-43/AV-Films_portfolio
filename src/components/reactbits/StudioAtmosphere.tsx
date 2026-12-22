@@ -166,7 +166,13 @@ export default function StudioAtmosphere() {
           ref={mosaicWrapRef}
           className="absolute inset-0 flex items-center justify-center overflow-hidden"
         >
-          <div className="w-[140vw] -rotate-6 scale-110 flex flex-col gap-4 md:gap-6 opacity-[0.38] md:opacity-[0.42] blur-[9px] md:blur-[12px] saturate-[1.28]">
+          <div
+            className={`w-[140vw] -rotate-6 scale-110 flex flex-col gap-4 md:gap-6 saturate-[1.32] ${
+              bgMode === '1'
+                ? 'opacity-[0.52] md:opacity-[0.58] blur-[5px] md:blur-[7px]'
+                : 'opacity-[0.22] md:opacity-[0.26] blur-[12px] md:blur-[14px]'
+            }`}
+          >
             {MOSAIC_ROWS.map((row, rowIdx) => {
               const doubled = [...row, ...row]
               const rowAnimClass =
@@ -198,19 +204,21 @@ export default function StudioAtmosphere() {
         </div>
       )}
 
-      {/* Proposal 2: Three.js Optical Lens Rings & Caustic Bokeh */}
-      {bgMode === '1plus2' && <ThreeOpticalBackdrop />}
-
       {/* Warm Archival Daylight Veil so foreground ink stays crisp while studio colors glow through */}
       <div
         className="absolute inset-0"
         style={{
           background:
             bgMode === '3'
-              ? 'linear-gradient(180deg, rgba(247, 244, 238, 0.32) 0%, rgba(247, 244, 238, 0.22) 50%, rgba(247, 244, 238, 0.35) 100%)'
-              : 'linear-gradient(180deg, rgba(247, 244, 238, 0.66) 0%, rgba(247, 244, 238, 0.54) 50%, rgba(247, 244, 238, 0.68) 100%)',
+              ? 'linear-gradient(180deg, rgba(247, 244, 238, 0.14) 0%, rgba(247, 244, 238, 0.08) 50%, rgba(247, 244, 238, 0.18) 100%)'
+              : bgMode === '1plus2'
+              ? 'linear-gradient(180deg, rgba(247, 244, 238, 0.36) 0%, rgba(247, 244, 238, 0.24) 50%, rgba(247, 244, 238, 0.38) 100%)'
+              : 'linear-gradient(180deg, rgba(247, 244, 238, 0.48) 0%, rgba(247, 244, 238, 0.38) 50%, rgba(247, 244, 238, 0.50) 100%)',
         }}
       />
+
+      {/* Proposal 2: Three.js Optical Lens Rings & Caustic Bokeh (above veil so 3D aperture rings read clearly) */}
+      {bgMode === '1plus2' && <ThreeOpticalBackdrop />}
 
       {/* Layer 2: Option 3 — Section-Adaptive Ambient Color-Bleed Cross-Fade */}
       {SECTION_WASHES.map((wash) => (

@@ -39,8 +39,8 @@ export default function ThreeOpticalBackdrop() {
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 60)
     camera.position.set(0, 0, 12)
 
-    const palette = [0xe68e36, 0xb84a27, 0xd8a862, 0xc97b54]
-    const ringCount = isMobile ? 10 : 18
+    const palette = [0xb84a27, 0xd97706, 0x92400e, 0xe68e36]
+    const ringCount = isMobile ? 12 : 20
     const group = new THREE.Group()
     scene.add(group)
 
@@ -55,33 +55,35 @@ export default function ThreeOpticalBackdrop() {
     }
 
     const nodes: OpticalNode[] = []
-    const sharedRingGeo = new THREE.RingGeometry(0.65, 0.72, isMobile ? 28 : 40)
-    const sharedDiscGeo = new THREE.CircleGeometry(0.9, isMobile ? 24 : 32)
+    const sharedRingGeo = new THREE.RingGeometry(0.72, 0.86, isMobile ? 32 : 48)
+    const sharedInnerRingGeo = new THREE.RingGeometry(0.36, 0.42, isMobile ? 28 : 40)
+    const sharedDiscGeo = new THREE.CircleGeometry(1.05, isMobile ? 24 : 32)
     const materials: THREE.Material[] = []
 
     for (let i = 0; i < ringCount; i++) {
-      const isDisc = i % 3 === 0
+      const kind = i % 3
       const color = palette[i % palette.length]
       const mat = new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: isDisc ? 0.09 : 0.16,
+        opacity: kind === 0 ? 0.16 : kind === 1 ? 0.34 : 0.26,
         side: THREE.DoubleSide,
         depthWrite: false,
       })
       materials.push(mat)
 
-      const mesh = new THREE.Mesh(isDisc ? sharedDiscGeo : sharedRingGeo, mat)
-      const spreadX = isMobile ? 7.5 : 14
-      const spreadY = isMobile ? 11 : 9
-      const baseX = ((i * 1.618) % 1 - 0.5) * spreadX * 2
-      const baseY = (((i * 0.754) % 1) - 0.5) * spreadY * 2
-      const baseZ = -2 - (i % 5) * 1.8
-      const scale = (isDisc ? 1.4 : 0.85) + (i % 4) * 0.45
+      const geo = kind === 0 ? sharedDiscGeo : kind === 1 ? sharedRingGeo : sharedInnerRingGeo
+      const mesh = new THREE.Mesh(geo, mat)
+      const spreadX = isMobile ? 4.8 : 12
+      const spreadY = isMobile ? 8.5 : 8
+      const baseX = (((i * 0.618) % 1) - 0.5) * spreadX * 2
+      const baseY = (((i * 0.382) % 1) - 0.5) * spreadY * 2
+      const baseZ = -1.5 - (i % 4) * 1.4
+      const scale = (kind === 0 ? 1.5 : 1.05) + (i % 4) * 0.5
 
       mesh.position.set(baseX, baseY, baseZ)
       mesh.scale.setScalar(scale)
-      mesh.rotation.set((i % 3) * 0.25, (i % 4) * 0.2, 0)
+      mesh.rotation.set((i % 3) * 0.35, (i % 4) * 0.3, i * 0.4)
       group.add(mesh)
 
       nodes.push({
@@ -91,7 +93,7 @@ export default function ThreeOpticalBackdrop() {
         baseZ,
         speed: 0.25 + (i % 5) * 0.08,
         phase: i * 0.9,
-        rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.08 + (i % 3) * 0.04),
+        rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.1 + (i % 3) * 0.05),
       })
     }
 
@@ -136,6 +138,7 @@ export default function ThreeOpticalBackdrop() {
       window.removeEventListener('resize', onResize)
       window.removeEventListener('scroll', onScroll)
       sharedRingGeo.dispose()
+      sharedInnerRingGeo.dispose()
       sharedDiscGeo.dispose()
       for (const m of materials) m.dispose()
       renderer.dispose()

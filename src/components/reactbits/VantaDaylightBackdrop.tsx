@@ -49,23 +49,25 @@ const FRAGMENT_SHADER = `
     vec2 aspect = vec2(uResolution.x / max(1.0, uResolution.y), 1.0);
     vec2 uv = (vUv - 0.5) * aspect + 0.5;
 
-    float t = uTime * 0.14;
+    float t = uTime * 0.16;
     vec2 q = vec2(
-      fbm(uv * 2.1 + vec2(t, uScroll * 0.45)),
-      fbm(uv * 2.1 + vec2(5.2 - t * 0.6, 1.3 + uScroll * 0.3))
+      fbm(uv * 2.3 + vec2(t, uScroll * 0.5)),
+      fbm(uv * 2.3 + vec2(5.2 - t * 0.7, 1.3 + uScroll * 0.35))
     );
-    float f = fbm(uv * 2.4 + q * 1.45 + vec2(0.0, t * 0.35));
+    float f = fbm(uv * 2.8 + q * 1.85 + vec2(0.0, t * 0.4));
+    float ribbon = sin((uv.x * 4.5 + uv.y * 3.0 + f * 4.2 - t) * 3.14159);
+    float ridge = smoothstep(0.35, 0.95, abs(ribbon));
 
     vec3 paper = vec3(0.969, 0.957, 0.933);      // #F7F4EE
-    vec3 linen = vec3(0.937, 0.914, 0.875);      // #EFE9DF
-    vec3 amber = vec3(0.918, 0.678, 0.420);      // Warm studio amber
+    vec3 sand = vec3(0.922, 0.855, 0.757);       // Rich warm sand
+    vec3 amber = vec3(0.898, 0.557, 0.235);      // Golden-hour amber
     vec3 terracotta = vec3(0.722, 0.290, 0.153); // #B84A27
 
-    vec3 col = mix(paper, linen, smoothstep(0.25, 0.72, f));
-    col = mix(col, amber, smoothstep(0.45, 0.88, q.x) * 0.34);
-    col = mix(col, terracotta, smoothstep(0.60, 0.96, q.y) * 0.20);
+    vec3 col = mix(paper, sand, smoothstep(0.22, 0.78, f));
+    col = mix(col, amber, smoothstep(0.38, 0.85, q.x) * 0.52);
+    col = mix(col, terracotta, (1.0 - ridge) * 0.24);
 
-    gl_FragColor = vec4(col, 0.88);
+    gl_FragColor = vec4(col, 0.95);
   }
 `
 
