@@ -1,8 +1,25 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import Lenis from 'lenis'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Particles from '@/components/reactbits/Particles'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const ThreeOpticalBackdrop = dynamic(
+  () => import('@/components/reactbits/ThreeOpticalBackdrop'),
+  { ssr: false }
+)
+const VantaDaylightBackdrop = dynamic(
+  () => import('@/components/reactbits/VantaDaylightBackdrop'),
+  { ssr: false }
+)
+
+type BgMode = '1' | '1plus2' | '3'
 
 const MOSAIC_ROWS = [
   [
@@ -60,6 +77,55 @@ const SECTION_WASHES: { id: string; gradient: string }[] = [
 
 export default function StudioAtmosphere() {
   const [activeSection, setActiveSection] = useState<string>('hero')
+  const [bgMode, setBgMode] = useState<BgMode>('1plus2')
+  const mosaicWrapRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('bg')
+    if (param === '1' || param === '1plus2' || param === '3') {
+      setBgMode(param)
+    }
+  }, [])
+
+  // Proposal 1 & 1+2: Lenis smooth scroll + GSAP ScrollTrigger scroll-linked mosaic depth
+  useEffect(() => {
+    if (bgMode !== '1' && bgMode !== '1plus2') return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) return
+
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      anchors: true,
+    })
+
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+
+    const ctx = gsap.context(() => {
+      if (mosaicWrapRef.current) {
+        gsap.to(mosaicWrapRef.current, {
+          yPercent: -6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.1,
+          },
+        })
+      }
+    })
+
+    return () => {
+      ctx.revert()
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+    }
+  }, [bgMode])
 
   useEffect(() => {
     const els = SECTION_WASHES.map((s) => document.getElementById(s.id)).filter(
@@ -91,45 +157,58 @@ export default function StudioAtmosphere() {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
     >
-      {/* Layer 1: Option 1 — Soft-Focus Moving Photo Mosaic (f/1.4 shallow depth-of-field studio wall) */}
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-        <div className="w-[140vw] -rotate-6 scale-110 flex flex-col gap-4 md:gap-6 opacity-[0.38] md:opacity-[0.42] blur-[9px] md:blur-[12px] saturate-[1.28]">
-          {MOSAIC_ROWS.map((row, rowIdx) => {
-            const doubled = [...row, ...row]
-            const rowAnimClass =
-              rowIdx % 2 === 0 ? 'mosaic-row-left' : 'mosaic-row-right'
-            return (
-              <div
-                key={rowIdx}
-                className={`flex w-max gap-4 md:gap-6 ${rowAnimClass}`}
-              >
-                {doubled.map((src, idx) => (
-                  <div
-                    key={`${rowIdx}-${idx}-${src}`}
-                    className="relative w-52 h-36 sm:w-64 sm:h-44 md:w-80 md:h-52 rounded-2xl overflow-hidden shrink-0 bg-linen"
-                  >
-                    <Image
-                      src={src}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 38vw, 24vw"
-                      quality={60}
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )
-          })}
+      {/* Proposal 3: Vanta.js Daylight Fog / Silk Shader */}
+      {bgMode === '3' && <VantaDaylightBackdrop />}
+
+      {/* Layer 1 (Proposal 1 & 1+2): Soft-Focus Moving Photo Mosaic with GSAP ScrollTrigger depth */}
+      {(bgMode === '1' || bgMode === '1plus2') && (
+        <div
+          ref={mosaicWrapRef}
+          className="absolute inset-0 flex items-center justify-center overflow-hidden"
+        >
+          <div className="w-[140vw] -rotate-6 scale-110 flex flex-col gap-4 md:gap-6 opacity-[0.38] md:opacity-[0.42] blur-[9px] md:blur-[12px] saturate-[1.28]">
+            {MOSAIC_ROWS.map((row, rowIdx) => {
+              const doubled = [...row, ...row]
+              const rowAnimClass =
+                rowIdx % 2 === 0 ? 'mosaic-row-left' : 'mosaic-row-right'
+              return (
+                <div
+                  key={rowIdx}
+                  className={`flex w-max gap-4 md:gap-6 ${rowAnimClass}`}
+                >
+                  {doubled.map((src, idx) => (
+                    <div
+                      key={`${rowIdx}-${idx}-${src}`}
+                      className="relative w-52 h-36 sm:w-64 sm:h-44 md:w-80 md:h-52 rounded-2xl overflow-hidden shrink-0 bg-linen"
+                    >
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 38vw, 24vw"
+                        quality={60}
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Proposal 2: Three.js Optical Lens Rings & Caustic Bokeh */}
+      {bgMode === '1plus2' && <ThreeOpticalBackdrop />}
 
       {/* Warm Archival Daylight Veil so foreground ink stays crisp while studio colors glow through */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(247, 244, 238, 0.66) 0%, rgba(247, 244, 238, 0.54) 50%, rgba(247, 244, 238, 0.68) 100%)',
+            bgMode === '3'
+              ? 'linear-gradient(180deg, rgba(247, 244, 238, 0.32) 0%, rgba(247, 244, 238, 0.22) 50%, rgba(247, 244, 238, 0.35) 100%)'
+              : 'linear-gradient(180deg, rgba(247, 244, 238, 0.66) 0%, rgba(247, 244, 238, 0.54) 50%, rgba(247, 244, 238, 0.68) 100%)',
         }}
       />
 

@@ -138,7 +138,9 @@ export default function VideoModal({
           <div
             className={`relative overflow-hidden rounded-xl bg-black ${
               isPortrait
-                ? 'aspect-[9/16] h-[52dvh] md:h-full max-h-[68dvh] w-auto'
+                ? activeVideo?.sourceType === 'drive'
+                  ? 'w-full aspect-[3/4] sm:w-auto sm:aspect-[9/16] md:h-full max-h-[56dvh] md:max-h-[68dvh]'
+                  : 'aspect-[9/16] h-[52dvh] md:h-full max-h-[68dvh] w-auto'
                 : 'aspect-video w-full max-h-[68dvh]'
             }`}
           >
