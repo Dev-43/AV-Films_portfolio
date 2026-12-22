@@ -85,6 +85,27 @@ export default function Filmmakers() {
                       >
                         &ldquo;{filmmaker.philosophy}&rdquo;
                       </p>
+
+                      {(filmmaker.contacts.phone || filmmaker.contacts.email) && (
+                        <div className="flex flex-col gap-0.5 pt-2 text-xs font-mono tabular-nums text-graphite">
+                          {filmmaker.contacts.phone && (
+                            <a
+                              href={`tel:${filmmaker.contacts.phone.replace(/\s+/g, '')}`}
+                              className="min-h-[36px] inline-flex items-center hover:text-ink transition-colors duration-150 w-fit"
+                            >
+                              {filmmaker.contacts.phone}
+                            </a>
+                          )}
+                          {filmmaker.contacts.email && (
+                            <a
+                              href={`mailto:${filmmaker.contacts.email}`}
+                              className="min-h-[36px] inline-flex items-center hover:text-ink transition-colors duration-150 w-fit break-all"
+                            >
+                              {filmmaker.contacts.email}
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {(hasWhatsApp || hasInstagram) && (

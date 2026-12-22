@@ -4,16 +4,16 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 const NAV_LINKS = [
-  { id: 'photo-gallery', label: 'Stills', href: '#photo-gallery' },
   { id: 'video-gallery', label: 'Reels', href: '#video-gallery' },
+  { id: 'photo-gallery', label: 'Stills', href: '#photo-gallery' },
   { id: 'filmmakers', label: 'Studio', href: '#filmmakers' },
   { id: 'instagram', label: 'Instagram', href: '#instagram' },
 ] as const
 
 const OBSERVED_IDS = [
   'hero',
-  'photo-gallery',
   'video-gallery',
+  'photo-gallery',
   'filmmakers',
   'instagram',
   'inquiry',

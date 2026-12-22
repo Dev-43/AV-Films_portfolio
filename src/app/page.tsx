@@ -17,8 +17,8 @@ export default function Home() {
       <div className="relative z-10">
         <HeroSection />
         <ScrollVelocity />
-        <PhotoGallery />
         <VideoGallery />
+        <PhotoGallery />
         <Filmmakers />
         <InstagramFeed />
         <InquirySection />

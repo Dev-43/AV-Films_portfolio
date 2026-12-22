@@ -4,8 +4,8 @@ import Image from 'next/image'
 import { instagramConfig } from '@/data/instagram'
 
 const NAV_LINKS = [
-  { label: 'Stills gallery', href: '#photo-gallery' },
   { label: 'Commercial reels', href: '#video-gallery' },
+  { label: 'Stills gallery', href: '#photo-gallery' },
   { label: 'The studio', href: '#filmmakers' },
   { label: 'Instagram', href: '#instagram' },
   { label: 'Book a shoot', href: '#inquiry' },
@@ -42,16 +42,16 @@ export default function Footer() {
 
             <div className="flex flex-col gap-1 text-sm font-mono tabular-nums text-ink">
               <a
+                href="tel:+918767336032"
+                className="min-h-[44px] inline-flex items-center hover:text-accent transition-colors duration-150 w-fit"
+              >
+                +91 87673 36032 · Ankush Mourya
+              </a>
+              <a
                 href="tel:+917517218149"
                 className="min-h-[44px] inline-flex items-center hover:text-accent transition-colors duration-150 w-fit"
               >
-                +91 75172 18149
-              </a>
-              <a
-                href="tel:+917517218150"
-                className="min-h-[44px] inline-flex items-center hover:text-accent transition-colors duration-150 w-fit"
-              >
-                +91 75172 18150
+                +91 75172 18149 · Vedant Waghmare
               </a>
             </div>
           </div>

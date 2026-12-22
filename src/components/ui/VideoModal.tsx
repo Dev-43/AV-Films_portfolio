@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import type { VideoCategory, VideoItem } from '@/data/videos'
 
@@ -31,8 +32,10 @@ export default function VideoModal({
   useEffect(() => {
     if (!isOpen) return
     const previouslyFocused = document.activeElement as HTMLElement | null
-    const prevOverflow = document.body.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     closeBtnRef.current?.focus()
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -59,7 +62,8 @@ export default function VideoModal({
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = prevOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = prevHtmlOverflow
       previouslyFocused?.focus?.()
     }
   }, [isOpen, onClose])
@@ -80,7 +84,7 @@ export default function VideoModal({
     }
   }, [activeVideo])
 
-  if (!isOpen) return null
+  if (!isOpen || typeof document === 'undefined') return null
 
   const isPortrait = activeVideo?.aspect !== '16:9'
 
@@ -90,13 +94,13 @@ export default function VideoModal({
       )}`
     : 'https://wa.me/917517218149'
 
-  return (
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={activeVideo ? `Playing ${activeVideo.title}` : category.title}
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6 overflow-hidden"
+      className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6 overflow-hidden overscroll-contain"
     >
       <div
         onClick={onClose}
@@ -277,6 +281,7 @@ export default function VideoModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

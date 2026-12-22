@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { photos as defaultPhotos } from '@/data/photos'
 import type { Photo } from '@/data/photos'
@@ -71,8 +72,10 @@ export default function PhotoGallery() {
   // Keyboard navigation + focus trap inside lightbox
   useEffect(() => {
     if (activeIndex === null) return
-    const prevOverflow = document.body.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     closeBtnRef.current?.focus()
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -104,7 +107,8 @@ export default function PhotoGallery() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = prevOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = prevHtmlOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,7 +130,7 @@ export default function PhotoGallery() {
     <SectionShell
       id="photo-gallery"
       label="Selected photography"
-      watermark="01 · Stills"
+      watermark="02 · Stills"
     >
       <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 md:gap-8">
         {/* Header & Filter Controls */}
@@ -206,13 +210,14 @@ export default function PhotoGallery() {
       </div>
 
       {/* Accessible Fullscreen Lightbox */}
-      {activePhoto && activeIndex !== null && (
+      {activePhoto && activeIndex !== null && typeof document !== 'undefined' &&
+        createPortal(
         <div
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Viewing ${activePhoto.alt}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-8"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 md:p-8 overscroll-contain"
         >
           <div
             onClick={closeLightbox}
@@ -304,7 +309,8 @@ export default function PhotoGallery() {
               </a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </SectionShell>
   )
